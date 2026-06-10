@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍅 番茄钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 标题栏（可拖拽） -->
+  <div class="titlebar">
+    <span>🍅 POMODORO</span>
+  </div>
+
+  <!-- 状态切换 -->
+  <div class="status-section">
+    <div class="status-badge active" data-mode="work" id="badgeWork">🍅 工作</div>
+    <div class="status-badge shortBreak" data-mode="shortBreak" id="badgeShort">☕ 短休</div>
+    <div class="status-badge longBreak" data-mode="longBreak" id="badgeLong">🌴 长休</div>
+  </div>
+
+  <!-- 计时器 -->
+  <div class="timer-section">
+    <div class="timer-circle" id="timerCircle">
+      <!-- SVG 进度环 -->
+      <svg class="progress-ring" width="240" height="240" viewBox="0 0 240 240">
+        <circle cx="120" cy="120" r="116"
+                stroke="rgba(199,91,73,0.08)" stroke-width="4" fill="none" />
+        <circle id="progressCircle" cx="120" cy="120" r="116"
+                stroke="#e74c3c" stroke-width="4" fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="728.8"
+                stroke-dashoffset="0" />
+      </svg>
+      <div class="timer-text" id="timerText">25:00</div>
+      <div class="timer-label" id="timerLabel">准备专注</div>
+    </div>
+  </div>
+
+  <!-- 控制按钮 -->
+  <div class="controls">
+    <button class="btn btn-secondary" id="btnReset" title="重置">🔄</button>
+    <button class="btn btn-play" id="btnPlay" title="开始">▶</button>
+    <button class="btn btn-secondary" id="btnSkip" title="跳过">⏭</button>
+  </div>
+
+  <!-- 统计 -->
+  <div class="stats-section">
+    <div class="stat-item">
+      <div class="stat-value" id="statToday">0</div>
+      <div class="stat-label">今日番茄</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">总番茄数</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="statFocus">0m</div>
+      <div class="stat-label">今日专注</div>
+    </div>
+  </div>
+
+  <div class="permission-hint" id="permissionHint"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
